@@ -15,7 +15,7 @@
   "dependencies": {
     "@hono/bun": "1.0.1",
     "@nihilux/roon-web-model": "workspace:*",
-    "hono": "4.13.23",
+    "hono": "5.0.0",
     "nanoid": "6.0.2",
     "node-roon-api": "github:roonlabs/node-roon-api",
     "node-roon-api-audioinput": "github:roonlabs/node-roon-api-audioinput",
