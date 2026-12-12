@@ -15,7 +15,7 @@
   "dependencies": {
     "@hono/bun": "1.0.1",
     "@nihilux/roon-web-model": "workspace:*",
-    "hono": "4.13.23",
+    "hono": "5.0.1",
     "nanoid": "6.0.2",
     "node-roon-api": "github:roonlabs/node-roon-api",
     "node-roon-api-audioinput": "github:roonlabs/node-roon-api-audioinput",
@@ -32,11 +32,11 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/bun": "1.4.5",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
     "@vitest/coverage-istanbul": "5.1.2",
-    "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-prettier": "5.5.7",
@@ -45,7 +45,7 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   }
 }

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { createMiddleware } from "hono/factory";
+import { defineMiddleware } from "hono/handler";
 import { streamSSE } from "hono/streaming";
 import { extension_version, logger } from "@infrastructure";
 import {
@@ -17,7 +17,7 @@ interface Variables {
   client: Client;
 }
 
-const clientMiddleware = createMiddleware<{ Variables: Variables }>(async (c, next) => {
+const clientMiddleware = defineMiddleware<{ Variables: Variables }>(async (c, next) => {
   const clientId = c.req.param("clientId");
   try {
     const client = clientManager.get(clientId);
