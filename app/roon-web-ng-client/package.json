@@ -38,7 +38,7 @@
     "@eslint/js": "10.0.1",
     "@nihilux/roon-web-model": "workspace:*",
     "@types/bun": "1.4.5",
-    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/parser": "8.76.0",
     "@vitest/coverage-v8": "5.1.2",
     "angular-eslint": "22.8.0",
     "eslint": "10.17.0",
@@ -52,9 +52,9 @@
     "happy-dom": "21.0.4",
     "ng-mocks": "14.18.7",
     "ng-packagr": "22.3.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "5.1.2"
   }
