@@ -13,9 +13,9 @@
     "test:watch": "vitest --watch"
   },
   "dependencies": {
-    "@hono/bun": "1.0.1",
+    "@hono/bun": "1.0.2",
     "@nihilux/roon-web-model": "workspace:*",
-    "hono": "5.0.1",
+    "hono": "5.0.3",
     "nanoid": "6.0.2",
     "node-roon-api": "github:roonlabs/node-roon-api",
     "node-roon-api-audioinput": "github:roonlabs/node-roon-api-audioinput",
