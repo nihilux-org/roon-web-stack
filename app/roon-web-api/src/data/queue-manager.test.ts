@@ -3,8 +3,8 @@ import { roonMock } from "../infrastructure/roon-extension.mock";
 import { dataConverterMock } from "./data-converter.mock";
 import { queueBotMock } from "./queue-bot-manager.mock";
 
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { Subject } from "rxjs";
-import { expect, Mock } from "vitest";
 import {
   Queue,
   QueueChange,
@@ -23,6 +23,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { queueManagerFactory } from "./queue-manager";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("queue-manager.ts test suite", () => {
   let roonSubject: Subject<RoonSseMessage>;

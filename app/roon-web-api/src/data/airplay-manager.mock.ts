@@ -1,5 +1,7 @@
-import { Mock, vi } from "vitest";
+import { vi } from "bun:test";
 import { AirplayImage } from "@nihilux/roon-web-model";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const isAirplayZone: Mock = vi.fn();
 const transferAirplayZone: Mock = vi.fn();
@@ -28,6 +30,6 @@ export const airplayManagerMock: AirplayManagerMock = {
   image: undefined,
 };
 
-vi.mock("./airplay-manager", () => ({
+void vi.mock("./airplay-manager", () => ({
   airplayManager: airplayManagerMock,
 }));

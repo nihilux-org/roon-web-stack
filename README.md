@@ -37,7 +37,7 @@ See [getting-started.md](./doc/getting-started.md) for full installation options
 
 ## Development
 
-Requires [Bun 1.3.14](https://bun.sh).
+Requires [Bun 1.5.0](https://bun.sh).
 
 ```bash
 bun install
@@ -50,11 +50,11 @@ See [building.md](./doc/building.md) for detailed build instructions.
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
+| Document                                       | Description                 |
+| ---------------------------------------------- | --------------------------- |
 | [getting-started.md](./doc/getting-started.md) | Installation and deployment |
-| [building.md](./doc/building.md) | Build from source |
-| [user-guide.md](./doc/user-guide.md) | End-user guide and FAQ |
+| [building.md](./doc/building.md)               | Build from source           |
+| [user-guide.md](./doc/user-guide.md)           | End-user guide and FAQ      |
 
 ## Contributing
 
@@ -78,6 +78,6 @@ Code in [ngx-spatial-navigable.utils.ts](./app/roon-web-ng-client/projects/nihil
 - [Hono](https://hono.dev) — Fast web framework
 - [Bun](https://bun.sh) — JavaScript runtime
 - [@bbc/lrud-spatial](https://github.com/bbc/lrud-spatial)
-- [RxJS](https://rxjs.dev), [Vitest](https://vitest.dev), [TypeScript](https://www.typescriptlang.org)
+- [RxJS](https://rxjs.dev), [Vitest (Angular tests)](https://vitest.dev), [TypeScript](https://www.typescriptlang.org)
 - [Pino](https://getpino.io), [nanoid](https://github.com/ai/nanoid)
 - [Docker](https://docker.com), [GitHub Actions](https://github.com/features/actions), [Alpine Linux](https://alpinelinux.org)

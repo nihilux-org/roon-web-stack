@@ -14,7 +14,8 @@ Once again, big thanks to [The Appgineer](https://github.com/TheAppgineer), both
 
 ## Using Docker
 
-How to use the `docker` image [available on `docker hub`](https://hub.docker.com/repository/docker/nihiluxorg/roon-web-stack/general):  
+How to use the `docker` image [available on `docker hub`](https://hub.docker.com/repository/docker/nihiluxorg/roon-web-stack/general):
+
 ```bash
 docker run \
 -d \
@@ -25,20 +26,21 @@ docker run \
 -v {somewhere_on_your_host}/config:/usr/src/app/config
 nihiluxorg/roon-web-stack:latest
 ```
+
 - The `network host` setting is needed to enable auto-discovery of your `roon` server.  
-It should be possible to make this requirement optional by providing explicit information about the `roon` server to connect with.  
-This will be explored later, so for now, this is mandatory.   
+  It should be possible to make this requirement optional by providing explicit information about the `roon` server to connect with.  
+  This will be explored later, so for now, this is mandatory.
 - You can configure the `port` with the `-e PORT={port_number}` env variable definition.  
-If you don't specify a `port`, the default `3000` will be used.
+  If you don't specify a `port`, the default `3000` will be used.
 - You can configure the `log` level via the `-e LOG_LEVEL={level}` env variable definition.  
-Supported values are one of `trace|debug|info|warn|error`.  
-If you don't set this variable, `info` will be used. 
+  Supported values are one of `trace|debug|info|warn|error`.  
+  If you don't set this variable, `info` will be used.
 - The volume mounted by `-v {somewhere_on_your_host}/config:/usr/src/app/config` is here to save the `config.json` file used by the `roon` extension.  
-The corresponding `path` is declared as a `volume` in the [Dockerfile](../app/roon-web-api/Dockerfile) and a `symlink` is present to make the `config.json` file accessible to the `bun` app.  
-This directory must be readable and writable by the user inside the `docker`.
+  The corresponding `path` is declared as a `volume` in the [Dockerfile](../app/roon-web-api/Dockerfile) and a `symlink` is present to make the `config.json` file accessible to the `bun` app.  
+  This directory must be readable and writable by the user inside the `docker`.
 
 **disclaimer:**  
-*The `docker` image is built for `amd64` and `arm64` architectures. 32 bits `ARM` (like Raspberry Pi 2 and older) is not supported.*
+_The `docker` image is built for `amd64` and `arm64` architectures. 32 bits `ARM` (like Raspberry Pi 2 and older) is not supported._
 
 ## Using docker-compose
 
@@ -82,6 +84,7 @@ You can change the displayed `zone` with the `zone` selector on the app main scr
 <img style="max-width: 800px;" alt="Changing the displayed zone via the zone selector and settings" src="./images/zone-selection-and-settings.gif">
 
 `Settings` are kind of minimal for now:
+
 - you can choose the theme used
 - you can choose between four display modes
 - you can select the displayed zone

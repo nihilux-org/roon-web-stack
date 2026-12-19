@@ -3,15 +3,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
-    "types": [
-      "vitest/globals"
-    ]
+    "types": ["vitest/globals"]
   },
-  "include": [
-    "src/setup-test.ts",
-    "**/*.ts",
-    "**/*.spec.ts",
-    "**/*.mock.ts",
-    "**/*.d.ts"
-  ]
+  "include": ["src/setup-test.ts", "**/*.ts", "**/*.spec.ts", "**/*.mock.ts", "**/*.d.ts"]
 }

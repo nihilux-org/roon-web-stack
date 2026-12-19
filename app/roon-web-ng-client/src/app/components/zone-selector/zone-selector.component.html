@@ -1,23 +1,11 @@
 @if (withoutLabel()) {
-  <button
-    mat-icon-button
-    [matMenuTriggerFor]="zoneSelector"
-    (menuOpened)="onSelectorOpen()"
-    (menuClosed)="onSelectorClose()"
-    [id]="'zone-selector-icon' + $idSuffix()"
-  ><mat-icon fontIcon="speaker" /></button>
+  <button mat-icon-button [matMenuTriggerFor]="zoneSelector" (menuOpened)="onSelectorOpen()" (menuClosed)="onSelectorClose()" [id]="'zone-selector-icon' + $idSuffix()"><mat-icon fontIcon="speaker" /></button>
 } @else {
-  <button
-    mat-button
-    [matMenuTriggerFor]="zoneSelector"
-    (menuOpened)="onSelectorOpen()"
-    (menuClosed)="onSelectorClose()"
-    [id]="'zone-selector-labeled' + $idSuffix()"
-  ><mat-icon fontIcon="speaker" />{{$label()}}</button>
+  <button mat-button [matMenuTriggerFor]="zoneSelector" (menuOpened)="onSelectorOpen()" (menuClosed)="onSelectorClose()" [id]="'zone-selector-labeled' + $idSuffix()"><mat-icon fontIcon="speaker" />{{ $label() }}</button>
 }
 
 <mat-menu #zoneSelector="matMenu" [yPosition]="yPosition()" [xPosition]="xPosition()" class="nr-menu-custom" [class]="$layoutClass()">
   @for (zd of $zones(); track zd.zone_id) {
-    <button mat-menu-item (click)="onZoneSelected(zd.zone_id)"><mat-icon fontIcon="speaker" />{{zd.display_name}}</button>
+    <button mat-menu-item (click)="onZoneSelected(zd.zone_id)"><mat-icon fontIcon="speaker" />{{ zd.display_name }}</button>
   }
 </mat-menu>

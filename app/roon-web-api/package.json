@@ -6,16 +6,17 @@
   "scripts": {
     "build": "bun run src/build.ts binary",
     "build:debug": "bun run src/build.ts debug",
-    "lint": "bun run eslint .",
-    "lint:fix": "bun run eslint . --fix",
+    "lint": "bun lint --no-script --type-aware",
+    "lint:fix": "bun lint --no-script --type-aware --fix",
+    "typecheck": "bun check --no-script",
     "start": "NODE_ENV=development LOG_LEVEL=debug  bun run --watch --inspect src/index.ts",
-    "test": "vitest --coverage",
-    "test:watch": "vitest --watch"
+    "test": "bun --config=./bunfig.test.toml test --timeout 30000",
+    "test:watch": "bun --config=./bunfig.test.toml test --timeout 30000 --watch"
   },
   "dependencies": {
-    "@hono/bun": "1.0.1",
+    "@hono/bun": "1.0.2",
     "@nihilux/roon-web-model": "workspace:*",
-    "hono": "5.0.1",
+    "hono": "5.0.3",
     "nanoid": "6.0.2",
     "node-roon-api": "github:roonlabs/node-roon-api",
     "node-roon-api-audioinput": "github:roonlabs/node-roon-api-audioinput",
@@ -31,21 +32,18 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@types/bun": "1.4.5",
-    "@typescript-eslint/eslint-plugin": "8.75.0",
-    "@typescript-eslint/parser": "8.75.0",
-    "@vitest/coverage-istanbul": "5.1.2",
+    "@types/bun": "1.5.0",
+    "@typescript-eslint/eslint-plugin": "8.76.0",
+    "@typescript-eslint/parser": "8.76.0",
+    "bun-types": "1.5.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-promise": "7.3.0",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-unused-imports": "4.4.1",
-    "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
-    "vitest": "5.1.2"
+    "typescript-eslint": "8.76.0"
   }
 }

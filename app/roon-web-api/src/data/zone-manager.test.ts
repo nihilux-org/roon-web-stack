@@ -5,8 +5,8 @@ import { dataConverterMock } from "./data-converter.mock";
 import { queueBotMock } from "./queue-bot-manager.mock";
 import { queueManagerFactoryMock } from "./queue-manager.mock";
 
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { Subject } from "rxjs";
-import { Mock } from "vitest";
 import { logger } from "@infrastructure";
 import {
   ApiState,
@@ -32,6 +32,8 @@ import {
   ZoneNowPlaying,
   ZoneState,
 } from "@nihilux/roon-web-model";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("zone-manager.ts test suite", () => {
   let zoneManager: ZoneManager;
@@ -464,7 +466,7 @@ describe("zone-manager.ts test suite", () => {
         event: "queue",
         data: {
           zone_id: OTHER_ZONE.zone_id,
-        },
+        } as QueueState,
       },
     ]);
   });
@@ -620,7 +622,7 @@ describe("zone-manager.ts test suite", () => {
         event: "queue",
         data: {
           zone_id: OTHER_ZONE.zone_id,
-        },
+        } as QueueState,
       },
       ZONE_MESSAGE,
       {
@@ -1971,11 +1973,11 @@ const OTHER_ZONE_MESSAGE: RoonSseMessage = {
   data: OTHER_ZONE_STATE,
 };
 
-const OTHER_QUEUE_MESSAGE = {
+const OTHER_QUEUE_MESSAGE: RoonSseMessage = {
   event: "queue",
   data: {
     zone_id: OTHER_ZONE.zone_id,
-  },
+  } as QueueState,
 };
 
 const YET_ANOTHER_ZONE_STATE: ZoneState = {

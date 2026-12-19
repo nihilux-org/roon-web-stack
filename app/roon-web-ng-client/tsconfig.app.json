@@ -5,13 +5,7 @@
     "outDir": "./out-tsc/app",
     "types": []
   },
-  "files": [
-    "./src/main.ts"
-  ],
-  "include": [
-    "./src/**/*.d.ts"
-  ],
-  "exclude": [
-    "./src/setup-test.ts"
-  ]
+  "files": ["./src/main.ts"],
+  "include": ["./src/**/*.d.ts"],
+  "exclude": ["./src/setup-test.ts"]
 }

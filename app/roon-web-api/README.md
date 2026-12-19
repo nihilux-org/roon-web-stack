@@ -10,6 +10,7 @@ The [`roon` API](https://github.com/RoonLabs/node-roon-api) is kind of complicat
 On top of that, every client needs to maintain its own connection and is, in fact, considered as an independent extension.
 
 To avoid all these complications, this `node` app:
+
 - establishes a unique connection to the `roon` server
 - deals with disconnection and reconnection with the `roon` server
 - subscribes to all known zones, all known outputs and all queues
@@ -22,11 +23,11 @@ To avoid all these complications, this `node` app:
 ## How to consume this api?
 
 As stated, [`roon` API](https://github.com/RoonLabs/node-roon-api) is deeply connected and this [CQRS](https://martinfowler.com/bliki/CQRS.html) mirror is too.  
-Every client needs first to `register`, the use the `client_id` provided in the `Location` header of the `register` response,  as a `path` parameter to call all others APIs (excluded the `image` API).
+Every client needs first to `register`, the use the `client_id` provided in the `Location` header of the `register` response, as a `path` parameter to call all others APIs (excluded the `image` API).
 
 To ease this choreography, a [client module](../../packages/roon-web-client) is also available in this repo. Utilisation of this [client module](../../packages/roon-web-client) is highly recommended.
 
-if you're still interested to understand how the API works, see the [api-router.ts](./src/router/api-router.ts). 
+if you're still interested to understand how the API works, see the [api-router.ts](./src/router/api-router.ts).
 Another option is to look at the code of the [client](../../packages/roon-web-client/src/client/roon-web-client-factory.ts).
 
 ### AirPlay Integration
@@ -40,9 +41,11 @@ See the documentation available in the [main README](../../README.md) for how to
 ## Dev mode
 
 Use, at the root of this `monorepo` the command:
+
 ```bash
 bun run backend
 ```
+
 It will launch the app in watch mode using Bun's native `--watch` flag.
 
 ## Contributing

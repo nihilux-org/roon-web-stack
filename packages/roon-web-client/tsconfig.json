@@ -2,17 +2,12 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "composite": true,
-    "baseUrl": "./src",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     "paths": {
-      "@mock": [
-        "mock/index.ts"
-      ]
+      "@mock": ["./src/mock/index.ts"]
     },
-    "types": ["vitest/globals", "bun"],
+    "types": ["bun"],
     "outDir": "bin"
-  }
+  },
+  "include": ["src/**/*.ts"]
 }

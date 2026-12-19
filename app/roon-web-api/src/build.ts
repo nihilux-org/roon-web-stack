@@ -3,15 +3,6 @@ import { $, BuildConfig } from "bun";
 import { dirname } from "path";
 import { chdir } from "process";
 
-const EXTERNALS = [
-  "node-roon-api-audioinput",
-  "node-roon-api-browse",
-  "node-roon-api-image",
-  "node-roon-api-settings",
-  "node-roon-api-status",
-  "node-roon-api-transport",
-];
-
 const outdir = "bin";
 
 const log = (message: string, level = "info", arg?: unknown) => {
@@ -60,9 +51,8 @@ const cdBin = async (baseDirectory: string) => {
 const doBuild = async (target: string, baseDirectory: string, config: Partial<BuildConfig>) => {
   const buildConfig = {
     entrypoints: [`${baseDirectory}/src/index.ts`],
-    minify: true,
+    minify: false,
     sourcemap: true,
-    external: EXTERNALS,
     ...config,
   };
   const build = await Bun.build(buildConfig);
@@ -77,12 +67,6 @@ const doBuild = async (target: string, baseDirectory: string, config: Partial<Bu
   log(`build ${target} done, ${build.outputs.length} file(s) generated:`);
   for (const file of build.outputs) {
     log(`file ${file.path}: ${Math.ceil(file.size / 1024)} KB`);
-  }
-
-  await $`mkdir ${baseDirectory}/${outdir}/node_modules`;
-  for (const external of EXTERNALS) {
-    await $`cp -rL ${baseDirectory}/node_modules/${external} ${baseDirectory}/${outdir}/node_modules/`;
-    log(`with external lib ${baseDirectory}/${outdir}/node_modules/${external}`);
   }
 };
 
@@ -99,8 +83,9 @@ const main = async (target: string) => {
         await cdBin(roonWebApiBaseDirectory);
         await doBuild(target, roonWebApiBaseDirectory, {
           compile: {
+            aot: true,
+            trim: true,
             outfile: `${outdirFullPath}/roon-web-api`,
-            autoloadPackageJson: true,
           },
         });
         break;

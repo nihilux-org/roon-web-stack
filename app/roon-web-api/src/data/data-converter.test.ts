@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import {
   ApiState,
   CommandResult,
@@ -369,6 +370,7 @@ const ZONE_WITHOUT_NOW_PLAYING: Zone = {
   is_play_allowed: true,
   is_previous_allowed: true,
   is_seek_allowed: true,
+  is_airplay: false,
   state: "playing",
   outputs: [
     {

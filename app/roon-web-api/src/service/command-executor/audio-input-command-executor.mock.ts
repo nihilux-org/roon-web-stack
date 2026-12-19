@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const executor: Mock = vi.fn();
 
@@ -6,6 +8,6 @@ export type AudioInputCommandExecutor = Mock;
 
 export const audioInputCommandExecutor: AudioInputCommandExecutor = executor;
 
-vi.mock("./audio-input-command-executor", () => ({
+void vi.mock("./audio-input-command-executor", () => ({
   executor,
 }));

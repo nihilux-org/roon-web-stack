@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const start: Mock = vi.fn();
 const watchQueue: Mock = vi.fn();
@@ -13,6 +15,6 @@ export const queueBotMock: QueueBotMock = {
   watchQueue,
 };
 
-vi.mock("./queue-bot-manager", () => ({
+void vi.mock("./queue-bot-manager", () => ({
   queueBot: queueBotMock,
 }));

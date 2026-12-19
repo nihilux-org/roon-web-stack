@@ -19,26 +19,13 @@
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
-    "lib": [
-      "ES2022",
-      "dom"
-    ],
+    "lib": ["ES2022", "dom"],
     "paths": {
-      "@components/*": [
-        "./src/app/components/*"
-      ],
-      "@mock": [
-        "./src/mock/index.ts"
-      ],
-      "@services/*": [
-        "./src/app/services/*"
-      ],
-      "@nihilux/ngx-spatial-navigable": [
-        "./projects/nihilux/ngx-spatial-navigable/src/public-api.ts"
-      ],
-      "@model": [
-        "./src/app/model/index.ts"
-      ]
+      "@components/*": ["./src/app/components/*"],
+      "@mock": ["./src/mock/index.ts"],
+      "@services/*": ["./src/app/services/*"],
+      "@nihilux/ngx-spatial-navigable": ["./projects/nihilux/ngx-spatial-navigable/src/public-api.ts"],
+      "@model": ["./src/app/model/index.ts"]
     }
   },
   "angularCompilerOptions": {

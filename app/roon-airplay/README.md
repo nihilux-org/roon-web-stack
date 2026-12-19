@@ -40,15 +40,15 @@ docker run \
 
 ### Required Docker flags
 
-| Flag                 | Purpose                                                                                                                                                     |
-|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--network host`     | **Required.** AirPlay uses mDNS/Bonjour for discovery, which requires host network access. Without this, i<br/>OS devices cannot find the AirPlay receiver. |
-| `--capp-add=sys_nice`| **Prefered.** Ensure smoother scheduling for real time processing inside of the `roon-airplay` container.                                                   |
+| Flag                  | Purpose                                                                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--network host`      | **Required.** AirPlay uses mDNS/Bonjour for discovery, which requires host network access. Without this, i<br/>OS devices cannot find the AirPlay receiver. |
+| `--capp-add=sys_nice` | **Prefered.** Ensure smoother scheduling for real time processing inside of the `roon-airplay` container.                                                   |
 
 ### Environment variables
 
 | Variable            | Default     | Description                                                                                                 |
-|---------------------|-------------|-------------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
 | `ROON_WEB_HOST`     | `127.0.0.1` | Host where `roon-web-api` is running. Used by the notification script to signal AirPlay session start/stop. |
 | `ROON_WEB_PORT`     | `3000`      | Port where `roon-web-api` is listening.                                                                     |
 | `ROON_AIRPLAY_HOST` | `none`      | Host where `roon-airplay` is running. Needed in order to send the stream address to your roon server.       |
@@ -56,8 +56,8 @@ docker run \
 
 ### Volume mounts
 
-| Path | Purpose |
-|------|---------|
+| Path                  | Purpose                                                |
+| --------------------- | ------------------------------------------------------ |
 | `/etc/shairport-sync` | Optional. Persist custom shairport-sync configuration. |
 
 ## Stream URL
@@ -74,14 +74,16 @@ When used with `roon-web-stack` you need to activate the feature in the extensio
 When activated, you also need to define a default zone where, when an `Airplay` stream is detected, the stream will be automatically played.
 Other needed configuration is done via the `env variables` of the `roon-airplay` container.
 When setup, the behavior is:
+
 - when a stream is sent to the `roon-airplay` entrypoint, the stream is automatically sent to the configured zone
-- the queue of the airplay zone is *suspended*, the same way it is suspended when listening a web radio.
+- the queue of the airplay zone is _suspended_, the same way it is suspended when listening a web radio.
 - you can transfer the stream to any other zone, group zone, etc.
 - when stream stops, the queue of the streaming zone is automatically restored
 
 ### Airplay support limitations
 
 There are many limitations in Airplay support:
+
 - playback control is not functional: `shairport-sync` does not support playback control from the `Airplay` entrypoint, so no playback support from `roon` is available
 - volume management: in order to avoid two layers of volume management, volume management is disabled in `Airplay`. SO the `roon` zone volume management is the only way.
 
@@ -148,8 +150,8 @@ This allows `roon-web-api` to track AirPlay state and potentially trigger action
 
 The container automatically extracts metadata from the AirPlay source and sends it to roon-web-api, which updates Roon's track info display. The following metadata fields are included:
 
-| Field              | Source |
-|--------------------|--------|
+| Field              | Source           |
+| ------------------ | ---------------- |
 | artist             | AirPlay metadata |
 | title (track name) | AirPlay metadata |
 | album              | AirPlay metadata |
@@ -200,6 +202,7 @@ docker logs -f roon-airplay
 ```
 
 The entrypoint script outputs status messages for:
+
 - Base services startup (dbus, avahi, nqptp)
 - FIFO pipe creation
 - Liquidsoap startup

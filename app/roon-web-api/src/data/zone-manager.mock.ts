@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const zones: Mock = vi.fn();
 const events: Mock = vi.fn();
@@ -22,6 +24,6 @@ export const zoneManagerMock: ZoneManagerMock = {
   zones,
 };
 
-vi.mock("./zone-manager", () => ({
+void vi.mock("./zone-manager", () => ({
   zoneManager: zoneManagerMock,
 }));

@@ -1,4 +1,4 @@
-import { Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   FoundZone,
@@ -12,6 +12,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { executor } from "./mute-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("mute-command-executor.ts test suite", () => {
   let muteApi: Mock;

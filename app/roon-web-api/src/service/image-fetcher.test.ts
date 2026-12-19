@@ -2,8 +2,8 @@ import { loggerMock } from "@mock";
 import { airplayManagerMock } from "../data/airplay-manager.mock";
 import { roonMock } from "../infrastructure/roon-extension.mock";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MissingImageError } from "@nihilux/roon-web-model";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
+import { Image, MissingImageError } from "@nihilux/roon-web-model";
 import { imageFetcher } from "./image-fetcher";
 
 describe("image-fetcher.ts test suite", () => {
@@ -28,12 +28,13 @@ describe("image-fetcher.ts test suite", () => {
 
       const result = await imageFetcher.fetch("airplay_image_key_1", options);
 
-      expect(result).toEqual({
+      const expected: Image & { image_key: string } = {
         data: new Uint8Array([0xff, 0xd8]),
         contentType: "image/jpeg",
         image_key: "airplay_image_key_1",
         cacheable: false,
-      });
+      };
+      expect(result).toEqual(expected);
     });
 
     it("should throw MissingImageError when key matches but no image is available", async () => {

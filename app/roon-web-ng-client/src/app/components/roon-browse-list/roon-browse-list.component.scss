@@ -1,5 +1,5 @@
 @use "../../styles/mixins" as nr;
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 
 :host {
   height: 100%;
@@ -8,7 +8,7 @@
     height: 100%;
     width: 100%;
     h3 {
-      margin: .5em 0 .5em 16px;
+      margin: 0.5em 0 0.5em 16px;
     }
     cdk-virtual-scroll-viewport {
       height: 100%;
@@ -39,7 +39,7 @@
           display: flex;
           flex-direction: column;
           justify-content: space-evenly;
-          height: var(--roon-list-item-height);;
+          height: var(--roon-list-item-height);
           min-width: 0;
           text-align: left;
           span {
@@ -94,4 +94,3 @@
     }
   }
 }
-

@@ -5,5 +5,13 @@ linker = "isolated"
 bun = true
 
 [test]
-# Default test timeout
-timeout = 30000
+pathIgnorePatterns = ["app/roon-web-ng-client/**"]
+
+[fmt]
+singleQuote = false
+arrowParens = "always"
+trailingComma = "es5"
+semi = true
+quoteProps = "consistent"
+bracketSpacing = true
+ignorePatterns = ["**/roon-kit/**"]

@@ -4,9 +4,9 @@
   <div class="hierarchies-container" ngxSnContainer>
     @for (h of recordableHierarchies; track h.hierarchy; let index = $index) {
       <div class="hierarchy">
-        <button mat-fab extended color="primary"  (click)="startRecording(h)" ngxSnStarter [ngxSnStarterIgnore]="index !== 0">
-          <mat-icon>{{h.icon}}</mat-icon>
-          {{h.label}}
+        <button mat-fab extended color="primary" (click)="startRecording(h)" ngxSnStarter [ngxSnStarterIgnore]="index !== 0">
+          <mat-icon>{{ h.icon }}</mat-icon>
+          {{ h.label }}
         </button>
       </div>
     }

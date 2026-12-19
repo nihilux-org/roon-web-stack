@@ -7,7 +7,7 @@ export const executor: CommandExecutor<AudioInputCommand, Roon> = (command, roon
     switch (command.type) {
       case CommandType.START_AUDIO_INPUT:
         if (audioInputUrl !== undefined && audioInputUrl !== "") {
-          return audioInputSessionManager.play(command.data.zone_id, audioInputUrl);
+          return audioInputSessionManager.play({ zone_id: command.data.zone_id, url: audioInputUrl });
         }
         break;
       case CommandType.UPDATE_AUDIO_INPUT_INFO:

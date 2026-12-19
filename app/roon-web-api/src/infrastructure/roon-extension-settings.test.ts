@@ -1,6 +1,6 @@
 import { roonMock } from "./roon-extension.mock";
 
-import { expect } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { ExtensionSettings, RoonExtension } from "@nihilux/roon-web-model";
 import { settingsOptions } from "./roon-extension-settings";
 

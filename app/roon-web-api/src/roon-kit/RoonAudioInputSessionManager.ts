@@ -4,7 +4,7 @@ import {
   ExtensionSettings,
   RoonApiAudioInputSession,
   RoonApiAudioInputSessionListener,
-  RoonAudioInputTrackInfo, RoonAudioInputTrackInfoUpdate, RoonAudioInputUpdateTrackInfoUpdateOptions,
+  RoonAudioInputTrackInfo, RoonAudioInputUpdateTrackInfoUpdateOptions,
   RoonExtension,
 } from "@nihilux/roon-web-model";
 
@@ -123,7 +123,7 @@ export class RoonAudioInputSessionManager implements AudioInputSessionManager {
     };
   }
 
-  public async update_track_info(zone_id: string, info: RoonAudioInputTrackInfoUpdate): Promise<void> {
+  public async update_track_info(zone_id: string, info: RoonAudioInputTrackInfo): Promise<void> {
     const currentSession = this._currentSessions.get(zone_id);
     if (currentSession !== undefined) {
       const server = await this._roonExtension.get_server();

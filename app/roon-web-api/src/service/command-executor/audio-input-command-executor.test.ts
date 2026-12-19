@@ -1,6 +1,6 @@
 import { roonMock } from "../../infrastructure/roon-extension.mock";
 
-import { expect, Mock, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   StartAudioInputCommand,
@@ -8,6 +8,8 @@ import {
   UpdateAudioInputInfoCommand,
 } from "@nihilux/roon-web-model";
 import { executor } from "./audio-input-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("audio-input-command-executor.ts test suite", () => {
   let audioInputSessionManagerMock: {
@@ -49,7 +51,10 @@ describe("audio-input-command-executor.ts test suite", () => {
 
     await expect(result).resolves.toBeUndefined();
     expect(audioInputSessionManagerMock.play).toHaveBeenCalledTimes(1);
-    expect(audioInputSessionManagerMock.play).toHaveBeenNthCalledWith(1, "zone_id", "stream_url");
+    expect(audioInputSessionManagerMock.play).toHaveBeenNthCalledWith(1, {
+      zone_id: "zone_id",
+      url: "stream_url",
+    });
   });
 
   it(

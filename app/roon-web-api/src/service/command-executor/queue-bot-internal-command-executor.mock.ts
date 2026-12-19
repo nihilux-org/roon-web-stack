@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const internalExecutor: Mock = vi.fn();
 
@@ -6,6 +8,6 @@ export type QueueBotInternalCommandExecutorMock = Mock;
 
 export const queueBotInternalCommandExecutorMock: QueueBotInternalCommandExecutorMock = internalExecutor;
 
-vi.mock("./queue-bot-internal-command-executor", () => ({
+void vi.mock("./queue-bot-internal-command-executor", () => ({
   internalExecutor,
 }));

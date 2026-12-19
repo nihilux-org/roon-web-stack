@@ -1,0 +1,18 @@
+[test]
+globals = "vitest"
+coverage = true
+coverageReporter = ["text"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+  "src/index.ts",
+  "src/build.ts",
+  "src/setup-test.ts",
+  "src/roon-kit/**",
+  "src/infrastructure/logger.ts",
+  "src/infrastructure/host-info.ts",
+  "src/router/app-router.ts",
+  "src/**/*.mock.ts",
+  "src/**/*.test.ts",
+  "../../packages/**",
+]
+coverageThreshold = { lines = 1.0, functions = 1.0 }

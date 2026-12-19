@@ -1,8 +1,11 @@
 import { Hono } from "hono";
 
-vi.mock("./app-router", () => ({
+await vi.mock("./app-router", () => ({
   appRouter: new Hono()
     .get("/", (c) => c.html("<html></html>", 200))
+    .get("/boom", () => {
+      throw new Error("boom");
+    })
     .get("/*", (c) => {
       const path = c.req.path;
       if (path.endsWith(".js") || path.endsWith(".css")) {
@@ -16,7 +19,7 @@ import { loggerMock } from "@mock";
 import { roonMock } from "../infrastructure/roon-extension.mock";
 import { clientManagerMock } from "../service/client-manager.mock";
 
-import { beforeEach, describe, expect } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import "../mock/pino.mock";
 import { roonWebApiRouter } from "./index";
 
@@ -56,6 +59,14 @@ describe("roonWebApiRouter test suite", () => {
       });
 
       expect(res.status).toBe(403);
+    });
+
+    it("should return 500 when a route throws an unexpected error", async () => {
+      const res = await roonWebApiRouter.request("/boom", { method: "GET" });
+
+      expect(res.status).toBe(500);
+      expect(await res.json()).toEqual({ error: "Internal Server Error" });
+      expect(loggerMock.error).toHaveBeenCalledWith(expect.any(Error), "unexpected error");
     });
   });
 

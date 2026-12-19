@@ -10,3 +10,4 @@ config.json
 .yarn
 **/.nx
 **/*.bun-build
+**/*.tsbuildinfo

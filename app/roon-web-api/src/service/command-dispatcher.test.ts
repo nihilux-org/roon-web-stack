@@ -12,8 +12,8 @@ import { transferZoneCommandExecutorMock } from "./command-executor/transfer-zon
 import { volumeCommandExecutorMock } from "./command-executor/volume-command-executor.mock";
 import { volumeGroupedZoneCommandExecutorMock } from "./command-executor/volume-grouped-zone-command-executor.mock";
 
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { Subject } from "rxjs";
-import { Mock } from "vitest";
 import {
   AudioInputCommand,
   Command,
@@ -38,6 +38,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { commandDispatcher } from "./command-dispatcher";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("command-dispatcher.ts test suite", () => {
   let nanoid_counter: number;

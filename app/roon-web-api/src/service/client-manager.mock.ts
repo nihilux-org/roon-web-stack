@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const events: Mock = vi.fn();
 const close: Mock = vi.fn();
@@ -44,6 +46,6 @@ export const clientManagerMock: ClientManagerMock = {
   stop,
 };
 
-vi.mock("./client-manager", () => ({
+void vi.mock("./client-manager", () => ({
   clientManager: clientManagerMock,
 }));

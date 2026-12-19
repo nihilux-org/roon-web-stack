@@ -1,6 +1,8 @@
-import { Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { CommandType, GroupCommand, OutputDescription, RoonApiTransport, RoonServer } from "@nihilux/roon-web-model";
 import { executor } from "./group-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("group-command-executor.ts test suite", () => {
   let groupOutputsApi: Mock;

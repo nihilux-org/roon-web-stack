@@ -1,6 +1,6 @@
 import { EventSourceMock, eventSourceMocks, resetEventSourceMocks } from "@mock";
 
-import { afterAll, expect } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import createFetchMock, { ResponseLike } from "vitest-fetch-mock";
 import {
   ApiState,
@@ -35,7 +35,7 @@ import { roonWebClientFactory } from "./roon-web-client-factory";
 const API_URL = new URL("http://test.test:3000");
 
 describe("roon-web-client-factory.ts test suite", () => {
-  const fetchMock = createFetchMock(vi);
+  const fetchMock = createFetchMock(vi as unknown as Parameters<typeof createFetchMock>[0]);
   fetchMock.enableMocks();
   let roonStateListener: RoonStateListener;
   let publishedRoonStates: ApiState[];
@@ -2009,6 +2009,7 @@ const ZONE_STATE: ZoneState = {
   is_previous_allowed: true,
   is_seek_allowed: true,
   is_pause_allowed: true,
+  is_airplay: false,
   seek_position: 42,
   queue_items_remaining: 420,
   queue_time_remaining: 4242,
@@ -2047,6 +2048,7 @@ const OTHER_ZONE_STATE: ZoneState = {
   is_previous_allowed: true,
   is_seek_allowed: true,
   is_pause_allowed: true,
+  is_airplay: false,
   seek_position: 420,
   queue_items_remaining: 42,
   queue_time_remaining: 424242,

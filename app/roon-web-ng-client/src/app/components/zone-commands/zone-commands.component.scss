@@ -22,7 +22,8 @@
     }
   }
   > div.is-small-screen {
-    .zones, .volume {
+    .zones,
+    .volume {
       flex-basis: 20%;
     }
     .buttons {

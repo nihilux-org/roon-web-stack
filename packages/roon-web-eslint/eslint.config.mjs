@@ -1,8 +1,8 @@
 import eslint from "@eslint/js";
 import tsParser from "@typescript-eslint/parser";
 import { globalIgnores } from "eslint/config";
+import eslintConfigPrettier from "eslint-config-prettier/flat";
 import importPlugin from "eslint-plugin-import";
-import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import promisePlugin from "eslint-plugin-promise";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import unUsedImports from "eslint-plugin-unused-imports";
@@ -19,7 +19,7 @@ export default tsEslint.config(
       ...tsEslint.configs.stylisticTypeChecked,
       importPlugin.flatConfigs.recommended,
       importPlugin.flatConfigs.typescript,
-      eslintPluginPrettierRecommended,
+      eslintConfigPrettier,
     ],
     plugins: {
       "simple-import-sort": simpleImportSort,
@@ -60,6 +60,7 @@ export default tsEslint.config(
         },
       ],
       "no-console": "error",
+      "import/no-unresolved": ["error", { ignore: ["^bun:test$", "^vitest$"] }],
     },
     settings: {
       "import/parsers": {
@@ -75,7 +76,7 @@ export default tsEslint.config(
   },
   {
     files: ["**/*.mjs"],
-    extends: [eslint.configs.recommended, importPlugin.flatConfigs.recommended, eslintPluginPrettierRecommended],
+    extends: [eslint.configs.recommended, importPlugin.flatConfigs.recommended, eslintConfigPrettier],
     plugins: {
       "simple-import-sort": simpleImportSort,
       "unused-imports": unUsedImports,

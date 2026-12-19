@@ -4,5 +4,5 @@
     "emitDeclarationOnly": true,
     "declaration": true
   },
-  "exclude": ["node_modules", "bin", "**/*.test.ts", "**/mock/**/*", "vitest.config.mts"]
+  "exclude": ["node_modules", "bin", "**/*.test.ts", "**/mock/**/*"]
 }
