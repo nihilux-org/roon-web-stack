@@ -1,4 +1,4 @@
-import { Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   FoundZone,
   InternalCommandType,
@@ -9,6 +9,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { internalExecutor } from "./queue-bot-internal-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("queue-bot-command-executor test suite", () => {
   let control: Mock;

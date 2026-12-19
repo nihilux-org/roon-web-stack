@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const convertZone = vi.fn();
 const secondsToTimeString = vi.fn();
@@ -22,7 +24,7 @@ export const dataConverterMock: DataConverterMock = {
   toRoonSseMessage,
 };
 
-vi.mock("./data-converter", () => ({
+void vi.mock("./data-converter", () => ({
   dataConverter: {
     buildApiState,
     convertQueue,

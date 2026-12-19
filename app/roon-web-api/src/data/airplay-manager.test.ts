@@ -1,8 +1,10 @@
 import { loggerMock } from "@mock";
 import { roonMock } from "../infrastructure/roon-extension.mock";
 
-import { afterEach, beforeEach, describe, expect, it, Mock, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { AirplayManager } from "@nihilux/roon-web-model";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("airplay-manager.ts test suite", () => {
   const test_zone_id = "test_zone_id";

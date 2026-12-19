@@ -552,7 +552,7 @@ export type RoonApiAudioInputPlayEvent =
 export interface RoonAudioInputUpdateTrackInfoUpdateOptions {
   session_id: string;
   track_id: string;
-  info: RoonAudioInputTrackInfoUpdate;
+  info: RoonAudioInputTrackInfo;
 }
 
 interface RoonAudioInputTransportOptions {
@@ -586,7 +586,7 @@ export interface AudioInputSession {
 
 export interface AudioInputSessionManager {
   play(audioInputSession: AudioInputSession): Promise<void>;
-  update_track_info(zone_id: string, info: RoonAudioInputTrackInfoUpdate): Promise<void>;
+  update_track_info(zone_id: string, info: RoonAudioInputTrackInfo): Promise<void>;
   end_session(zone_id: string): Promise<void>;
   has_session(zone_id: string): boolean;
 }

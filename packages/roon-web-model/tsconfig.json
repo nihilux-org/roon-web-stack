@@ -2,16 +2,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "composite": true,
-    "baseUrl": "./src",
-    "lib": [
-      "ES2022",
-      "dom"
-    ]
+    "lib": ["ES2022", "dom"]
   },
-  "files": [
-    "index.ts"
-  ],
-  "include": [
-    "**/*.ts"
-  ]
+  "files": ["./src/index.ts"],
+  "include": ["./src/**/*.ts"]
 }

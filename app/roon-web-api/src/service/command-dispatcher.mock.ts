@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const dispatch: Mock = vi.fn();
 const dispatchInternal: Mock = vi.fn();
@@ -13,6 +15,6 @@ export const commandDispatcherMock: CommandDispatcherMock = {
   dispatchInternal,
 };
 
-vi.mock("./command-dispatcher", () => ({
+void vi.mock("./command-dispatcher", () => ({
   commandDispatcher: commandDispatcherMock,
 }));

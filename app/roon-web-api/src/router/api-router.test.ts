@@ -1,9 +1,10 @@
+import { loggerMock } from "@mock";
 import { roonMock } from "../infrastructure/roon-extension.mock";
 import { clientManagerMock, clientMock } from "../service/client-manager.mock";
 import { imageFetcherMock } from "../service/image-fetcher.mock";
 
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import { Subject } from "rxjs";
-import { beforeEach, expect, vi } from "vitest";
 import { CommandResult, MissingImageError, RoonSseMessage } from "@nihilux/roon-web-model";
 import { apiRouter } from "./api-router";
 
@@ -243,6 +244,26 @@ describe("api-router.ts test suite", () => {
       events.complete();
       expect(events.observed).toBeFalsy();
       expect(clientMock.close).toHaveBeenCalledTimes(0);
+    });
+    it("should unsubscribe from events when the SSE request is aborted", async () => {
+      clientMock.events.mockImplementation(() => events);
+
+      const response = await apiRouter.request("/test-client/events", { method: "GET" });
+      await response.body!.cancel();
+
+      expect(events.observed).toBeFalsy();
+      expect(clientMock.close).not.toHaveBeenCalled();
+    });
+    it("should log an error when the SSE stream fails", async () => {
+      clientMock.events.mockImplementationOnce(() => {
+        throw new Error("SSE failure");
+      });
+
+      const response = await apiRouter.request("/test-client/events", { method: "GET" });
+      await new Promise((resolve) => setImmediate(resolve));
+
+      expect(loggerMock.error).toHaveBeenCalledWith(expect.any(Error), "SSE stream error");
+      await response.body!.cancel();
     });
   });
 

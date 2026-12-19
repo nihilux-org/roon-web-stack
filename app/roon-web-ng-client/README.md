@@ -38,15 +38,15 @@ Core services handle:
 
 ## Available Scripts
 
-| Command | Description |
-| ------- | ----------- |
-| `bun run serve` | Start development server |
-| `bun run build` | Build for production |
-| `bun run test` | Run unit tests |
-| `bun run test:coverage` | Run tests with coverage |
-| `bun run test:watch` | Run tests in watch mode |
-| `bun run lint` | Run ESLint |
-| `bun run lint:fix` | Run ESLint and auto-fix |
+| Command                 | Description              |
+| ----------------------- | ------------------------ |
+| `bun run serve`         | Start development server |
+| `bun run build`         | Build for production     |
+| `bun run test`          | Run unit tests           |
+| `bun run test:coverage` | Run tests with coverage  |
+| `bun run test:watch`    | Run tests in watch mode  |
+| `bun run lint`          | Run ESLint               |
+| `bun run lint:fix`      | Run ESLint and auto-fix  |
 
 ## Development Server
 

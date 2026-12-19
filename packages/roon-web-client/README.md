@@ -51,7 +51,7 @@ If you use this package in an app `built` with the [API](../../app/roon-web-api)
 #### Using a client
 
 To avoid missing any `event`, you must register any `EventListener` before calling `start` on the client.
- Then you must wait for the `Promise` returned by the `start` method to complete before using other methods (an explicit `Error` will be thrown otherwise):
+Then you must wait for the `Promise` returned by the `start` method to complete before using other methods (an explicit `Error` will be thrown otherwise):
 
 ```typescript
 const roonStateListener: RoonStateListener = (state) => {
@@ -149,14 +149,14 @@ await client.restart();
 
 The client emits events via typed listeners. Register listeners using `on*` methods and unregister with `off*` methods:
 
-| Listener | Event Data | Description |
-|----------|------------|-------------|
-| `onRoonState` | `ApiState` | Overall Roon state: connection status, available zones and outputs |
-| `onZoneState` | `ZoneState` | Zone updates: playback state, now playing info, volume |
-| `onQueueState` | `QueueState` | Queue updates: tracks in the current zone's queue |
-| `onCommandState` | `CommandState` | Command results: success/failure of sent commands |
-| `onClientState` | `ClientState` | Client connection status: started, outdated, to-refresh |
-| `onSharedConfig` | `SharedConfig` | Shared configuration: custom actions |
+| Listener         | Event Data     | Description                                                        |
+| ---------------- | -------------- | ------------------------------------------------------------------ |
+| `onRoonState`    | `ApiState`     | Overall Roon state: connection status, available zones and outputs |
+| `onZoneState`    | `ZoneState`    | Zone updates: playback state, now playing info, volume             |
+| `onQueueState`   | `QueueState`   | Queue updates: tracks in the current zone's queue                  |
+| `onCommandState` | `CommandState` | Command results: success/failure of sent commands                  |
+| `onClientState`  | `ClientState`  | Client connection status: started, outdated, to-refresh            |
+| `onSharedConfig` | `SharedConfig` | Shared configuration: custom actions                               |
 
 **Event data types:**
 
@@ -203,18 +203,18 @@ interface ClientState {
 
 #### Available methods
 
-| Method | Description |
-|--------|-------------|
-| `start(clientId?)` | Register with the API and establish SSE connection |
-| `stop()` | Unregister and close the connection |
-| `restart()` | Close and re-establish the connection |
-| `refresh()` | Reconnect if needed |
-| `command(cmd)` | Send a control command (play, pause, volume, etc.) |
-| `browse(options)` | Browse the Roon library hierarchy |
-| `load(options)` | Load items from a browse level |
-| `loadPath(zone_id, path)` | Navigate to a specific library path |
-| `findItemIndex(search)` | Find an item by first letter in a list |
-| `version()` | Get the roon-web-stack version |
+| Method                    | Description                                        |
+| ------------------------- | -------------------------------------------------- |
+| `start(clientId?)`        | Register with the API and establish SSE connection |
+| `stop()`                  | Unregister and close the connection                |
+| `restart()`               | Close and re-establish the connection              |
+| `refresh()`               | Reconnect if needed                                |
+| `command(cmd)`            | Send a control command (play, pause, volume, etc.) |
+| `browse(options)`         | Browse the Roon library hierarchy                  |
+| `load(options)`           | Load items from a browse level                     |
+| `loadPath(zone_id, path)` | Navigate to a specific library path                |
+| `findItemIndex(search)`   | Find an item by first letter in a list             |
+| `version()`               | Get the roon-web-stack version                     |
 
 ## Note
 

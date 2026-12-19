@@ -1,4 +1,4 @@
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 @use "./app/styles/global" as nr;
 @use "./app/styles/variables" as nr-variables;
 
@@ -38,14 +38,20 @@
 }
 
 .material-symbols-outlined {
-   font-variation-settings:
-     'FILL' 1,
-     'wght' 400,
-     'GRAD' 0,
-     'opsz' 24
- }
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 @include nr.global();

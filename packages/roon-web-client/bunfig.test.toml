@@ -1,0 +1,14 @@
+[test]
+environment = "happy-dom"
+coverage = true
+coverageReporter = ["text"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+  "../roon-web-model/**",
+  "src/build.ts",
+  "src/mock/**",
+  "src/**/index.ts",
+  "src/**/*.mock.ts",
+  "src/**/*.test.ts",
+]
+coverageThreshold = { lines = 1.0, functions = 1.0 }

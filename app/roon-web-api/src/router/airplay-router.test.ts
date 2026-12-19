@@ -1,6 +1,6 @@
 import { airplayManagerMock } from "../data/airplay-manager.mock";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { airplayRouter } from "./airplay-router";
 
 describe("airplay-router.ts test suite", () => {

@@ -1,14 +1,8 @@
 # roon-web-eslint
 
-Shared ESLint configuration for the monorepo.
+Shared ESLint flat configuration for the monorepo.
 
-Configure consuming packages' linting via `extends` in their `.eslintrc.*`:
-
-```json
-{
-  "extends": "@nihilux/roon-web-eslint"
-}
-```
+Non-Angular workspaces consume it through their `eslint.config.mjs` and run `bun lint --no-script --type-aware`. The Angular app uses `ng lint` with `angular-eslint`.
 
 For code style rules, see [AGENTS.md](../../AGENTS.md).
 

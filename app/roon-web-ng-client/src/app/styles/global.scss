@@ -3,7 +3,6 @@
 @use "./mixins" as nr;
 
 @mixin global {
-
   @property --roon-list-item-height {
     syntax: "<length>";
     inherits: true;
@@ -76,22 +75,22 @@
     initial-value: 3px;
   }
 
-  @property --ten-feet-blur-background-color  {
+  @property --ten-feet-blur-background-color {
     syntax: "<color>";
     inherits: true;
-    initial-value: rgba(0, 0, 0, .5);;
+    initial-value: rgba(0, 0, 0, 0.5);
   }
 
-  @property --ten-feet-blur-background-color-dialog  {
+  @property --ten-feet-blur-background-color-dialog {
     syntax: "<color>";
     inherits: true;
-    initial-value: rgba(0, 0, 0, .75);;
+    initial-value: rgba(0, 0, 0, 0.75);
   }
 
-  @property --ten-feet-mdc-dialog-supporting-text-color  {
+  @property --ten-feet-mdc-dialog-supporting-text-color {
     syntax: "<color>";
     inherits: true;
-    initial-value: rgba(255, 255, 255, .9);
+    initial-value: rgba(255, 255, 255, 0.9);
   }
 
   .light-theme {
@@ -168,7 +167,7 @@
       }
       @include nr.mat-button-size(1.5rem);
       @include nr.ten-feet-blur();
-      .mat-mdc-button:has(.material-icons,mat-icon,[matButtonIcon]) {
+      .mat-mdc-button:has(.material-icons, mat-icon, [matButtonIcon]) {
         padding: 32px;
       }
     }

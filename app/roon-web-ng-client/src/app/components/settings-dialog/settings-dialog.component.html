@@ -6,35 +6,29 @@
         <div class="settings" ngxSnContainer>
           <div class="setting">
             <label for="theme-selector">Theme:</label>
-            <button ngxSnStarter mat-button id="theme-selector" [matMenuTriggerFor]="themeSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()">
-              <mat-icon [fontIcon]="chosenTheme()().icon" />{{chosenTheme()().label}}
-            </button>
+            <button ngxSnStarter mat-button id="theme-selector" [matMenuTriggerFor]="themeSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()"><mat-icon [fontIcon]="chosenTheme()().icon" />{{ chosenTheme()().label }}</button>
             <mat-menu #themeSelector="matMenu" yPosition="below" xPosition="after" class="nr-menu-custom" [class]="$layoutClass()">
               @for (t of chosenThemes(); track t.id) {
-                <button mat-menu-item (click)="setChosenTheme(t.id)"><mat-icon [fontIcon]="t.icon"/>{{t.label}}</button>
+                <button mat-menu-item (click)="setChosenTheme(t.id)"><mat-icon [fontIcon]="t.icon" />{{ t.label }}</button>
               }
             </mat-menu>
           </div>
           @if (!$isOneColumn()) {
             <div class="setting">
               <label for="display-mode-selector">Display mode:</label>
-              <button mat-button id="display-mode-selector" [matMenuTriggerFor]="displayModeSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()">
-                <mat-icon fontIcon="display_settings" />{{$displayMode()}}
-              </button>
+              <button mat-button id="display-mode-selector" [matMenuTriggerFor]="displayModeSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()"><mat-icon fontIcon="display_settings" />{{ $displayMode() }}</button>
               <mat-menu #displayModeSelector="matMenu" yPosition="below" xPosition="after" class="nr-menu-custom" [class]="$layoutClass()">
                 @for (dm of displayModes; track dm.id) {
-                  <button mat-menu-item (click)="setDisplayMode(dm.id)"><mat-icon fontIcon="display_settings" />{{dm.label}}</button>
+                  <button mat-menu-item (click)="setDisplayMode(dm.id)"><mat-icon fontIcon="display_settings" />{{ dm.label }}</button>
                 }
               </mat-menu>
             </div>
             <div class="setting">
               <label for="fullscreen-toggle-selector">Fullscreen:</label>
-              <button mat-button id="fullscreen-toggle-selector" [matMenuTriggerFor]="fullScreenToggleSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()">
-                <mat-icon fontIcon="open_in_full" [style]="$fullScreenToggle().style" />{{$fullScreenToggle().label}}
-              </button>
+              <button mat-button id="fullscreen-toggle-selector" [matMenuTriggerFor]="fullScreenToggleSelector" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()"><mat-icon fontIcon="open_in_full" [style]="$fullScreenToggle().style" />{{ $fullScreenToggle().label }}</button>
               <mat-menu #fullScreenToggleSelector="matMenu" yPosition="below" xPosition="after" class="nr-menu-custom" [class]="$layoutClass()">
                 @for (ft of fullscreenToggles; track ft.label) {
-                  <button mat-menu-item (click)="setFullScreenToggle(ft.value)"><mat-icon fontIcon="open_in_full" [style]="ft.style" />{{ft.label}}</button>
+                  <button mat-menu-item (click)="setFullScreenToggle(ft.value)"><mat-icon fontIcon="open_in_full" [style]="ft.style" />{{ ft.label }}</button>
                 }
               </mat-menu>
             </div>
@@ -45,7 +39,7 @@
           </div>
         </div>
         <div class="version" [class.small-screen]="$isSmallScreen()" ngxSnContainer>
-          <span>version: {{version}}</span>
+          <span>version: {{ version }}</span>
           <button mat-button id="reload-app" (click)="onReload()"><mat-icon fontIcon="refresh" />Reload app</button>
         </div>
       </ng-template>
@@ -54,15 +48,11 @@
       <ng-template matTabContent>
         <div class="settings actions" ngxSnContainer>
           <div class="actions-configuration">
-            <button mat-button ngxSnStarter id="actions-selector" [matMenuTriggerFor]="actionSelector" [disabled]="$availableActions().length === 0" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()">
-              <mat-icon fontIcon="action_key" />Add Action
-            </button>
-            <button mat-button id="action-recorder" (click)="openCustomActionsManager()">
-              <mat-icon fontIcon="dashboard_customize" />Manage custom Actions
-            </button>
+            <button mat-button ngxSnStarter id="actions-selector" [matMenuTriggerFor]="actionSelector" [disabled]="$availableActions().length === 0" (menuOpened)="onMenOpen()" (menuClosed)="onMenuClosed()"><mat-icon fontIcon="action_key" />Add Action</button>
+            <button mat-button id="action-recorder" (click)="openCustomActionsManager()"><mat-icon fontIcon="dashboard_customize" />Manage custom Actions</button>
             <mat-menu #actionSelector="matMenu" yPosition="below" xPosition="after" class="nr-menu-custom" [class]="$layoutClass()">
               @for (da of $availableActions(); track da.id) {
-                <button mat-menu-item (click)="addAction(da)"><mat-icon [fontIcon]="da.button.icon" />{{da.button.label}}</button>
+                <button mat-menu-item (click)="addAction(da)"><mat-icon [fontIcon]="da.button.icon" />{{ da.button.label }}</button>
               }
             </mat-menu>
           </div>
@@ -72,7 +62,7 @@
                 <div class="active-action" cdkDrag>
                   <span class="active-action-label">
                     <mat-icon [fontIcon]="a.button.icon" />
-                    <span>{{a.button.label}}</span>
+                    <span>{{ a.button.label }}</span>
                   </span>
                   <span>
                     <button mat-icon-button [id]="'action-remove-' + a.id" (click)="removeAction(a)"><mat-icon fontIcon="cancel" /></button>

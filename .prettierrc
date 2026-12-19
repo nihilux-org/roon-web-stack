@@ -1,8 +1,0 @@
-{
-  "singleQuote": false,
-  "arrowParens": "always",
-  "trailingComma": "es5",
-  "semi": true,
-  "quoteProps": "consistent",
-  "bracketSpacing": true
-}

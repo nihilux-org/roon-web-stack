@@ -1,6 +1,7 @@
 import { roonMock } from "../infrastructure/roon-extension.mock";
 import { commandDispatcherMock } from "../service/command-dispatcher.mock";
 
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { logger } from "@infrastructure";
 import {
   ExtensionSettings,
@@ -251,6 +252,9 @@ const QUEUE_BOT_ENABLED_EXTENSION_SETTINGS: ExtensionSettings = {
   nr_audio_input_stream_url: "",
   nr_audio_input_default_zone: "",
   nr_audio_input_zones: [],
+  nr_airplay_state: "disabled",
+  nr_airplay_zone: "",
+  nr_airplay_zones: [],
 };
 
 const zone_id = "zone_id";

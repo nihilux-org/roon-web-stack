@@ -1,4 +1,4 @@
-import { expect, Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   FoundZone,
@@ -12,6 +12,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { executor } from "./mute-grouped-zone-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("mute-groped-zone-command-executor.ts test suite", () => {
   let muteApi: Mock;

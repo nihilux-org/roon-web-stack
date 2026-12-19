@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const onServerPaired = vi.fn();
 const onServerLost = vi.fn();
@@ -54,7 +56,7 @@ export const roonMock: RoonMock = {
   extension_version: "to_replace",
 };
 
-vi.mock("./roon-extension", async (importOriginal) => {
+void vi.mock("./roon-extension", async (importOriginal) => {
   const roonExtension: { extension_version: string } = await importOriginal();
   roonMock.extension_version = roonExtension.extension_version;
   return {

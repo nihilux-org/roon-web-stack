@@ -12,7 +12,7 @@ This is a **Bun monorepo** using workspaces. It contains:
 - **app/roon-web-api** - Backend API (Bun + Hono)
 - **app/roon-web-ng-client** - Angular frontend
 
-**Bun version:** `1.3.9` (enforced in package.json)
+**Bun version:** `1.5.0` (enforced in package.json)
 
 ---
 
@@ -23,10 +23,13 @@ This is a **Bun monorepo** using workspaces. It contains:
 ```bash
 bun install                    # Install dependencies
 bun run build                  # Build all packages/apps
+bun run typecheck              # Type-check all packages/apps
+bun run fmt                    # Format all packages/apps
+bun run fmt:check              # Check formatting without writing
 bun run lint                   # Lint all packages/apps
 bun run lint:fix               # Lint and auto-fix
 bun run test                   # Run all tests
-bun run ci                     # Full CI: install, build, lint, test
+bun run ci                     # Full CI: install, typecheck, fmt:check, build, lint, test
 bun run backend                # Start backend in dev mode
 bun run frontend               # Build client and serve Angular
 ```
@@ -42,17 +45,26 @@ bun run --filter @nihilux/roon-web-client lint
 
 ### Running a Single Test
 
-**Vitest (API and client packages):**
+**Bun test (API and client packages):**
+
+From the repository root:
+
+```bash
+bun run --filter @nihilux/roon-web-api test
+bun run --filter @nihilux/roon-web-client test
+```
+
+From a package directory (`app/roon-web-api` or `packages/roon-web-client`), tests run through the per-package Bun test config:
 
 ```bash
 # Run specific test file
-bun run vitest run path/to/specific.test.ts
+bun --config=./bunfig.test.toml test path/to/specific.test.ts
 
 # Run tests matching pattern
-bun run vitest run -t "test name pattern"
+bun --config=./bunfig.test.toml test -t "test name pattern"
 
 # Watch mode
-bun run vitest watch path/to/specific.test.ts
+bun run test:watch
 ```
 
 **Angular/Vitest:**
@@ -66,16 +78,24 @@ bun run ng test --include="**/specific.component.spec.ts"
 
 ## Code Style Guidelines
 
-### Prettier Configuration
+### Bun Formatter Configuration
+
+Formatting uses Bun's built-in formatter (`bun fmt`), configured in the root `bunfig.toml` `[fmt]` section:
 
 - **Quotes:** Double quotes (`"`)
 - **Semicolons:** Required
 - **Arrow parens:** Always
 - **Trailing commas:** ES5
+- **Quote props:** consistent
 - **Bracket spacing:** true
+- **Line width:** 120 from `.editorconfig` (no `printWidth` override in `bunfig.toml`)
+- **Ignored paths:** `**/roon-kit/**` (vendored code); nested `.gitignore` files apply, so generated dirs (`.angular/cache`, `dist`, `coverage`, `bin`) stay excluded
 
-### ESLint Rules
+Run `bun run fmt` to format the repository and `bun run fmt:check` to check formatting without writing.
 
+### Bun Lint / ESLint Rules
+
+- **Runner:** Non-Angular workspaces run Bun's native linter with the shared ESLint flat configs via `bun lint --no-script --type-aware`; Angular keeps `ng lint` with `angular-eslint`
 - **Import sorting:** Auto-sorted via `eslint-plugin-simple-import-sort`
 - **Unused imports:** Automatically removed
 - **Console:** Forbidden (use logger instead)
@@ -152,41 +172,71 @@ import { handleCommand } from "./command-handler";
 
 ---
 
-## Testing Guidelines
+## Bun Test Configuration
 
-### Vitest Configuration (API & Client)
+### Runner and Config (API & Client)
 
-- **Globals:** Enabled (use `describe`, `it`, `expect`, `vi` without imports)
-- **Coverage provider:** Istanbul
-- **Coverage thresholds:**
-  - API: 100% (statements, branches, functions, lines)
-  - Client: 100% lines, 98% branches
+- API and client tests use Bun's native test runner (`bun test`)
+- Each package has a `bunfig.test.toml`, passed with `--config=./bunfig.test.toml` in the `test` and `test:watch` scripts
+- **Imports:** Import test APIs (`describe`, `it`, `test`, `expect`, hooks) and `vi` explicitly from `"bun:test"`; do not rely on test globals
+- **Mock type:** Use `type Mock = ReturnType<typeof vi.fn>;` for mock annotations; `bun:test`'s exported `Mock` type requires a function type argument
+- **Mock helpers:** `*.mock.ts` helpers call `void vi.mock(...)`; API keeps `globals = "vitest"` in `bunfig.test.toml` because Bun 1.5 only hoists `vi.mock()` in helper modules in that mode. Inline `vi.mock()` in a test file uses `await vi.mock(...)`
+- **No Vitest shim:** `types/vitest-globals.d.ts` was removed; API/client tsconfigs include only `src/**/*.ts`
+- **Client environment:** `environment = "happy-dom"` in `packages/roon-web-client/bunfig.test.toml`
+- **Timeout:** 30000 ms via `--timeout 30000` in the test scripts
+
+### Coverage Contract
+
+- **Provider:** Bun's native coverage provider (text reporter)
+- **Thresholds:** per file, 100% lines and 100% functions (`coverageThreshold = { lines = 1.0, functions = 1.0 }`) for both API and client
+- **Not enforced by Bun 1.5:** branch coverage and statement coverage gates; only the per-file line and function thresholds apply
+- **Loaded files only:** coverage counts files actually loaded by the tests, not every file in `src`
+- **Istanbul ignore comments** (`/* istanbul ignore ... */`) are ignored by Bun
+
+### Angular Tests
+
+The Angular app stays on `@angular/build:unit-test` with Vitest (`ng test`); the Bun test migration does not touch it.
 
 ### Coverage Exclusions
 
-Files excluded from coverage:
+Excluded through `coveragePathIgnorePatterns` in each package's `bunfig.test.toml`:
+
+**API (`app/roon-web-api/bunfig.test.toml`):**
 
 - `src/index.ts` - Entry points
 - `src/build.ts` - Build scripts
-- `src/**/*.mock.ts` - Mock files
-- `src/**/*.test.ts` - Test files
-- `src/roon-kit/**/*` - Vendored code
+- `src/setup-test.ts` - Test setup
+- `src/roon-kit/**` - Vendored code
 - `src/infrastructure/logger.ts` - Logging setup
 - `src/infrastructure/host-info.ts` - Host config
 - `src/router/app-router.ts` - Bun-specific static serving
+- `src/**/*.mock.ts` - Mock files
+- `src/**/*.test.ts` - Test files
+- `../../packages/**` - Workspace packages
+
+**Client (`packages/roon-web-client/bunfig.test.toml`):**
+
+- `../roon-web-model/**` - Workspace packages
+- `src/build.ts` - Build scripts
+- `src/mock/**` - Mock files
+- `src/**/index.ts` - Barrel files
+- `src/**/*.mock.ts` - Mock files
+- `src/**/*.test.ts` - Test files
 
 ### Mock Pattern
 
 ```typescript
 // src/service/client-manager.mock.ts
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const register: Mock = vi.fn();
 const unregister: Mock = vi.fn();
 
 export const clientManagerMock = { register, unregister };
 
-vi.mock("./client-manager", () => ({
+void vi.mock("./client-manager", () => ({
   clientManager: clientManagerMock,
 }));
 ```
@@ -198,7 +248,7 @@ vi.mock("./client-manager", () => ({
 import { clientManagerMock } from "../service/client-manager.mock";
 
 // External imports
-import { beforeEach, describe, expect } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 
 // Internal imports
 import { apiRouter } from "./api-router";
@@ -215,6 +265,8 @@ describe("module test suite", () => {
 });
 ```
 
+Both examples import from `"bun:test"`. The former Vitest ambient type shim has been removed; only the Angular app keeps Vitest tests.
+
 ---
 
 ## Important Notes
@@ -222,7 +274,7 @@ describe("module test suite", () => {
 ## Important Rules
 
 1. **Never use `console.log/warn/error`** - Use `logger` from `@logger`
-2. **No unused imports** - ESLint will error; use `lint:fix` to auto-remove
+2. **No unused imports** - lint will error; use `lint:fix` to auto-remove
 3. **Always handle errors** - Catch, log, and throw appropriate custom errors
 4. **Update session cookies** - After session operations, call `c.set("sessionCookie", newValue)`
 5. **Environment config** - Access via `environment` from `@environment`, never `process.env` directly
@@ -239,9 +291,11 @@ describe("module test suite", () => {
 
 ### Before Submitting PR
 
-1. Run `bun run lint` - Fix all errors
-2. Run `bun run test` - All tests must pass with coverage thresholds met
-3. CI must pass (runs on every PR)
+1. Run `bun run typecheck` - Fix all type errors
+2. Run `bun run fmt:check` - Fix formatting issues with `bun run fmt`
+3. Run `bun run lint` - Fix all errors
+4. Run `bun run test` - All tests must pass with coverage thresholds met
+5. CI must pass (runs on every PR)
 
 ### Files Not to Modify
 
@@ -251,5 +305,5 @@ describe("module test suite", () => {
 ### CI/CD
 
 - CI workflow: `.github/workflows/ci.yml`
-- Runs: `bun install --frozen-lockfile`, `build`, `lint`, `test`
+- Runs: `bun install --frozen-lockfile`, `typecheck`, `fmt:check`, `build`, `lint`, `test`
 - CD workflow: `.github/workflows/cd.yml` (Docker image publishing)

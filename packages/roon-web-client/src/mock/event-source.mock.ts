@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 export const eventSourceMocks: Map<string, EventSourceMock> = new Map<string, EventSourceMock>();
 

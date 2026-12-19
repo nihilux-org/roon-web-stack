@@ -1,3 +1,4 @@
+import { describe, expect, it } from "bun:test";
 import { awaitAll } from "./command-executor-utils";
 
 describe("command-executor-utils test suite", () => {

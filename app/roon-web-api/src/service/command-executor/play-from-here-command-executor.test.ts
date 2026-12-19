@@ -1,4 +1,4 @@
-import { Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   FoundZone,
@@ -9,6 +9,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { executor } from "./play-from-here-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("play-command-executor test suite", () => {
   let playFromHereApi: Mock;

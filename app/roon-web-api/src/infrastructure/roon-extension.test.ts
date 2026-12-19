@@ -1,6 +1,7 @@
 import { extensionMock, loggerMock } from "@mock";
 import { hostInfoMock } from "./host-info.mock";
 
+import { afterEach, beforeEach, describe, expect, it, test, vi } from "bun:test";
 import { extension_version, logger } from "@infrastructure";
 import {
   AudioInputSessionManager,
@@ -15,6 +16,7 @@ import {
   RoonApiBrowseResponse,
   RoonApiImage,
   RoonApiImageResultOptions,
+  RoonApiTransportOutputs,
   RoonApiTransportZones,
   RoonServer,
   RoonSubscriptionResponse,
@@ -84,12 +86,12 @@ describe("roon-extension.ts test suite", () => {
   });
 
   it("roon#onServerPaired should delegate to the underlying RoonExtension#on('core_paired')", () => {
-    let core = null;
+    let core: RoonServer | null = null;
     const listener: ServerListener = (server) => {
       core = server;
     };
     const server = {} as unknown as RoonServer;
-    let passedEventName = null;
+    let passedEventName: string | null = null;
     extensionMock.on.mockImplementation((eventName: string, listener: ServerListener): void => {
       passedEventName = eventName;
       listener(server);
@@ -97,17 +99,17 @@ describe("roon-extension.ts test suite", () => {
 
     roon.onServerPaired(listener);
 
-    expect(core).toBe(server);
-    expect(passedEventName).toEqual("core_paired");
+    expect<RoonServer | null>(core).toBe(server);
+    expect<string | null>(passedEventName).toEqual("core_paired");
   });
 
   it("roon#onServerLost should delegate to the underlying RoonExtension#on('core_unpaired')", () => {
-    let core = null;
+    let core: RoonServer | null = null;
     const listener: ServerListener = (server) => {
       core = server;
     };
     const server = {} as unknown as RoonServer;
-    let passedEventName = null;
+    let passedEventName: string | null = null;
     extensionMock.on.mockImplementation((eventName: string, listener: ServerListener): void => {
       passedEventName = eventName;
       listener(server);
@@ -115,8 +117,8 @@ describe("roon-extension.ts test suite", () => {
 
     roon.onServerLost(listener);
 
-    expect(core).toBe(server);
-    expect(passedEventName).toEqual("core_unpaired");
+    expect<RoonServer | null>(core).toBe(server);
+    expect<string | null>(passedEventName).toEqual("core_unpaired");
   });
 
   it("roon#server should return the same Promise as RoonExtension#get_server", async () => {
@@ -129,9 +131,9 @@ describe("roon-extension.ts test suite", () => {
   });
 
   it("roon#onZones should delegate to the underlying RoonExtension#on('subscribe_zones')", () => {
-    let passedCore = null;
-    let passedResponse = null;
-    let passedBody = null;
+    let passedCore: RoonServer | null = null;
+    let passedResponse: RoonSubscriptionResponse | null = null;
+    let passedBody: RoonApiTransportZones | null = null;
     const listener: ZoneListener = (server, response, body) => {
       passedCore = server;
       passedResponse = response;
@@ -140,7 +142,7 @@ describe("roon-extension.ts test suite", () => {
     const core = {} as unknown as RoonServer;
     const response = "" as unknown as RoonSubscriptionResponse;
     const body = {} as unknown as RoonApiTransportZones;
-    let passedEventName = null;
+    let passedEventName: string | null = null;
     extensionMock.on.mockImplementation((eventName: string, listener: ZoneListener): void => {
       passedEventName = eventName;
       listener(core, response, body);
@@ -148,16 +150,16 @@ describe("roon-extension.ts test suite", () => {
 
     roon.onZones(listener);
 
-    expect(passedEventName).toEqual("subscribe_zones");
-    expect(passedCore).toBe(core);
-    expect(passedResponse).toBe(response);
-    expect(passedBody).toBe(body);
+    expect<string | null>(passedEventName).toEqual("subscribe_zones");
+    expect<RoonServer | null>(passedCore).toBe(core);
+    expect<RoonSubscriptionResponse | null>(passedResponse).toBe(response);
+    expect<RoonApiTransportZones | null>(passedBody).toBe(body);
   });
 
   it("roon#offZones should delegate to the underlying RoonExtension#off('subscribe_zones')", () => {
-    let passedCore = null;
-    let passedResponse = null;
-    let passedBody = null;
+    let passedCore: RoonServer | null = null;
+    let passedResponse: RoonSubscriptionResponse | null = null;
+    let passedBody: RoonApiTransportZones | null = null;
     const listener: ZoneListener = (server, response, body) => {
       passedCore = server;
       passedResponse = response;
@@ -166,7 +168,7 @@ describe("roon-extension.ts test suite", () => {
     const core = {} as unknown as RoonServer;
     const response = "" as unknown as RoonSubscriptionResponse;
     const body = {} as unknown as RoonApiTransportZones;
-    let passedEventName = null;
+    let passedEventName: string | null = null;
     extensionMock.off.mockImplementation((eventName: string, listener: ZoneListener): void => {
       passedEventName = eventName;
       listener(core, response, body);
@@ -174,16 +176,16 @@ describe("roon-extension.ts test suite", () => {
 
     roon.offZones(listener);
 
-    expect(passedEventName).toEqual("subscribe_zones");
-    expect(passedCore).toBe(core);
-    expect(passedResponse).toBe(response);
-    expect(passedBody).toBe(body);
+    expect<string | null>(passedEventName).toEqual("subscribe_zones");
+    expect<RoonServer | null>(passedCore).toBe(core);
+    expect<RoonSubscriptionResponse | null>(passedResponse).toBe(response);
+    expect<RoonApiTransportZones | null>(passedBody).toBe(body);
   });
 
   it("roon#onOutputs should delegate to the underlying RoonExtension#on('subscribe_outputs')", () => {
-    let passedCore = null;
-    let passedResponse = null;
-    let passedBody = null;
+    let passedCore: RoonServer | null = null;
+    let passedResponse: RoonSubscriptionResponse | null = null;
+    let passedBody: RoonApiTransportOutputs | null = null;
     const listener: OutputListener = (server, response, body) => {
       passedCore = server;
       passedResponse = response;
@@ -191,25 +193,25 @@ describe("roon-extension.ts test suite", () => {
     };
     const core = {} as unknown as RoonServer;
     const response = "" as unknown as RoonSubscriptionResponse;
-    const body = {} as unknown as RoonApiTransportZones;
-    let passedEventName = null;
-    extensionMock.on.mockImplementation((eventName: string, listener: ZoneListener): void => {
+    const body = {} as unknown as RoonApiTransportOutputs;
+    let passedEventName: string | null = null;
+    extensionMock.on.mockImplementation((eventName: string, listener: OutputListener): void => {
       passedEventName = eventName;
       listener(core, response, body);
     });
 
     roon.onOutputs(listener);
 
-    expect(passedEventName).toEqual("subscribe_outputs");
-    expect(passedCore).toBe(core);
-    expect(passedResponse).toBe(response);
-    expect(passedBody).toBe(body);
+    expect<string | null>(passedEventName).toEqual("subscribe_outputs");
+    expect<RoonServer | null>(passedCore).toBe(core);
+    expect<RoonSubscriptionResponse | null>(passedResponse).toBe(response);
+    expect<RoonApiTransportOutputs | null>(passedBody).toBe(body);
   });
 
   it("roon#offOutputs should delegate to the underlying RoonExtension#off('subscribe_outputs')", () => {
-    let passedCore = null;
-    let passedResponse = null;
-    let passedBody = null;
+    let passedCore: RoonServer | null = null;
+    let passedResponse: RoonSubscriptionResponse | null = null;
+    let passedBody: RoonApiTransportOutputs | null = null;
     const listener: OutputListener = (server, response, body) => {
       passedCore = server;
       passedResponse = response;
@@ -217,19 +219,19 @@ describe("roon-extension.ts test suite", () => {
     };
     const core = {} as unknown as RoonServer;
     const response = "" as unknown as RoonSubscriptionResponse;
-    const body = {} as unknown as RoonApiTransportZones;
-    let passedEventName = null;
-    extensionMock.off.mockImplementation((eventName: string, listener: ZoneListener): void => {
+    const body = {} as unknown as RoonApiTransportOutputs;
+    let passedEventName: string | null = null;
+    extensionMock.off.mockImplementation((eventName: string, listener: OutputListener): void => {
       passedEventName = eventName;
       listener(core, response, body);
     });
 
     roon.offOutputs(listener);
 
-    expect(passedEventName).toEqual("subscribe_outputs");
-    expect(passedCore).toBe(core);
-    expect(passedResponse).toBe(response);
-    expect(passedBody).toBe(body);
+    expect<string | null>(passedEventName).toEqual("subscribe_outputs");
+    expect<RoonServer | null>(passedCore).toBe(core);
+    expect<RoonSubscriptionResponse | null>(passedResponse).toBe(response);
+    expect<RoonApiTransportOutputs | null>(passedBody).toBe(body);
   });
 
   it("roon#startExtension should call RoonExtension#start_discovery", () => {
@@ -339,9 +341,9 @@ describe("roon-extension.ts test suite", () => {
   });
 
   it("roon#getImage should return the same Promise as the one returned by RoonApiImage wrapped in RoonExtension", async () => {
-    const imageResponse: { content_type: string; image: Buffer } = {
+    const imageResponse: { content_type: string; image: Uint8Array<ArrayBuffer> } = {
       content_type: "image/jpeg",
-      image: Buffer.from("buffer"),
+      image: new Uint8Array(Buffer.from("buffer")),
     };
     const get_image = vi.fn().mockImplementation(() => Promise.resolve(imageResponse));
     const roonApiImage: RoonApiImage = {

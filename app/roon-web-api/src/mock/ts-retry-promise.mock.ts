@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const retryDecorator: Mock = vi.fn();
 
@@ -10,4 +12,4 @@ export const retryMock: RetryMock = {
   retryDecorator,
 };
 
-vi.mock("ts-retry-promise", () => retryMock);
+void vi.mock("ts-retry-promise", () => retryMock);

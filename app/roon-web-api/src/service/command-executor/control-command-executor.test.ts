@@ -1,4 +1,4 @@
-import { Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   ControlCommand,
@@ -9,6 +9,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { executor } from "./control-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("control-command.d.ts test suite", () => {
   let controlApi: Mock;

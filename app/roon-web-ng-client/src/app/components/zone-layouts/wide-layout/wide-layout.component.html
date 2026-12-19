@@ -4,7 +4,7 @@
   </div>
   <div class="zone-info">
     <ng-container [ngTemplateOutlet]="layout().zoneCurrentTrack" [ngTemplateOutletContext]="layout().context"></ng-container>
-    @if(!$isSmallTablet()) {
+    @if (!$isSmallTablet()) {
       <ng-container [ngTemplateOutlet]="layout().zoneQueue" [ngTemplateOutletContext]="layout().context"></ng-container>
     }
     <div>

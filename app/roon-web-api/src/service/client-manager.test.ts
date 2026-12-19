@@ -3,6 +3,7 @@ import { zoneManagerMock } from "../data/zone-manager.mock";
 import { roonMock } from "../infrastructure/roon-extension.mock";
 import { commandDispatcherMock } from "./command-dispatcher.mock";
 
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { Subject } from "rxjs";
 import { logger } from "@infrastructure";
 import {

@@ -1,6 +1,6 @@
 import { airplayManagerMock } from "../../data/airplay-manager.mock";
 
-import { Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import {
   CommandType,
   FoundZone,
@@ -10,6 +10,8 @@ import {
   Zone,
 } from "@nihilux/roon-web-model";
 import { executor } from "./transfer-zone-command-executor";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 describe("transfer-zone-command-executor.ts test suite", () => {
   let transferZoneApi: Mock;

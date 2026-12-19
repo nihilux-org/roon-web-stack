@@ -24,7 +24,7 @@ import { Extension } from "@roon-kit";
 import { settingsOptions } from "./roon-extension-settings";
 import { roonServerAddress } from "./roon-server-address";
 
-export const extension_version = "0.0.14-beta-8";
+export const extension_version = "0.0.14-beta-9";
 
 const extension: RoonExtension<ExtensionSettings> = new Extension({
   description: {

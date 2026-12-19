@@ -2,28 +2,16 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "composite": true,
-    "baseUrl": "./src",
     "paths": {
-      "@infrastructure": [
-        "infrastructure/index.ts"
-      ],
-      "@data": [
-        "data/index.ts"
-      ],
-      "@mock": [
-        "mock/index.ts"
-      ],
-      "@service": [
-        "service/index.ts"
-      ],
-      "@roon-kit": [
-        "roon-kit/index.ts"
-      ],
-      "@router": [
-        "router/index.ts"
-      ]
+      "@infrastructure": ["./src/infrastructure/index.ts"],
+      "@data": ["./src/data/index.ts"],
+      "@mock": ["./src/mock/index.ts"],
+      "@service": ["./src/service/index.ts"],
+      "@roon-kit": ["./src/roon-kit/index.ts"],
+      "@router": ["./src/router/index.ts"]
     },
-    "types": ["vitest/globals", "bun"],
+    "types": ["bun"],
     "outDir": "bin"
-  }
+  },
+  "include": ["src/**/*.ts"]
 }

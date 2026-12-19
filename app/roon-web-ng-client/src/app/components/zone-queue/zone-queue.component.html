@@ -1,51 +1,28 @@
 @if ($queue().length > 0) {
-  <cdk-virtual-scroll-viewport
-    (transitionend)="onQueueTrackToggled()"
-    (transitionstart)="onQueueTrackToggleStart()"
-    [itemSize]="$itemSize()"
-    class="queue"
-    [class.is-big-fonts]="$isBigFonts()"
-    [class.open]="$displayQueue()"
-    [class.closed]="!$displayQueue()"
-    ngxSnContainer
-    [ngxSnContainerIgnore]="!open"
-    [ngxSnContainerRememberLastFocusedChild]="true"
-  >
+  <cdk-virtual-scroll-viewport (transitionend)="onQueueTrackToggled()" (transitionstart)="onQueueTrackToggleStart()" [itemSize]="$itemSize()" class="queue" [class.is-big-fonts]="$isBigFonts()" [class.open]="$displayQueue()" [class.closed]="!$displayQueue()" ngxSnContainer [ngxSnContainerIgnore]="!open" [ngxSnContainerRememberLastFocusedChild]="true">
     <ol>
-        <li *cdkVirtualFor="let track of $queue(); let last = last;">
-          <button
-            (click)="openActionMenu(track.queue_item_id)"
-            class="track"
-            [id]="'queue-item-' + track.queue_item_id"
-            tabindex="0"
-          >
-            @if (track.image_key !== undefined) {
-              <nr-roon-image
-                [src]="track.image_key"
-                [alt]="track.title + ' cover'"
-                [height]="$imageSize()"
-                [width]="$imageSize()"
-                class="track-image"
-                priority="false"
-              />
-            } @else {
-              <div class="track-image"></div>
-            }
-            <div class="track-info">
-              <span class="track-title">{{track.title}}</span>
-              @if (track.disk?.title !== undefined) {
-                <span class="track-album">on {{track.disk.title}}</span>
-              }
-              @if (track.artist) {
-                <span class="track-artist">by {{track.artist}}</span>
-              }
-            </div>
-          </button>
-          <div [matMenuTriggerFor]="actionMenu" [matMenuTriggerData]="track.queue_item_id"></div>
-          @if (!last) {
-            <mat-divider [inset]="true" [vertical]="false" />
+      <li *cdkVirtualFor="let track of $queue(); let last = last">
+        <button (click)="openActionMenu(track.queue_item_id)" class="track" [id]="'queue-item-' + track.queue_item_id" tabindex="0">
+          @if (track.image_key !== undefined) {
+            <nr-roon-image [src]="track.image_key" [alt]="track.title + ' cover'" [height]="$imageSize()" [width]="$imageSize()" class="track-image" priority="false" />
+          } @else {
+            <div class="track-image"></div>
           }
-        </li>
+          <div class="track-info">
+            <span class="track-title">{{ track.title }}</span>
+            @if (track.disk?.title !== undefined) {
+              <span class="track-album">on {{ track.disk.title }}</span>
+            }
+            @if (track.artist) {
+              <span class="track-artist">by {{ track.artist }}</span>
+            }
+          </div>
+        </button>
+        <div [matMenuTriggerFor]="actionMenu" [matMenuTriggerData]="track.queue_item_id"></div>
+        @if (!last) {
+          <mat-divider [inset]="true" [vertical]="false" />
+        }
+      </li>
     </ol>
   </cdk-virtual-scroll-viewport>
   <mat-menu #actionMenu="matMenu" xPosition="before" yPosition="above" class="nr-menu-custom" [class]="$layoutClass()">

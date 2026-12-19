@@ -4,7 +4,7 @@ This document describes how to build the roon-web-stack monorepo from source.
 
 ## Prerequisites
 
-- **Bun** `1.3.14` (as defined in `package.json`) — See [bun.sh](https://bun.sh) for installation instructions
+- **Bun** `1.5.0` (as defined in `package.json`) — See [bun.sh](https://bun.sh) for installation instructions
 - **Git** — for cloning the repository
 
 ## Monorepo Structure
@@ -51,17 +51,22 @@ bun run frontend
 
 ## Available Commands
 
-| Command            | Description                          |
-|--------------------|--------------------------------------|
-| `bun install`      | Install dependencies                 |
-| `bun run build`    | Build all packages/apps              |
-| `bun run lint`     | Lint all packages/apps               |
-| `bun run lint:fix` | Lint and auto-fix issues             |
-| `bun run test`     | Run all tests                        |
-| `bun run ci`       | Full CI: install, build, lint, test  |
-| `bun run cd`       | Full CD: as used to build on github  |
-| `bun run backend`  | Start backend in dev mode            |
-| `bun run frontend` | Build client and serve Angular       |
+| Command             | Description                                               |
+| ------------------- | --------------------------------------------------------- |
+| `bun install`       | Install dependencies                                      |
+| `bun run build`     | Build all packages/apps                                   |
+| `bun run typecheck` | Type-check all packages/apps                              |
+| `bun run fmt`       | Format all packages/apps                                  |
+| `bun run fmt:check` | Check formatting without writing                          |
+| `bun run lint`      | Lint all packages/apps                                    |
+| `bun run lint:fix`  | Lint and auto-fix issues                                  |
+| `bun run test`      | Run all tests                                             |
+| `bun run ci`        | Full CI: install, typecheck, fmt:check, build, lint, test |
+| `bun run cd`        | Full CD: as used to build on github                       |
+| `bun run backend`   | Start backend in dev mode                                 |
+| `bun run frontend`  | Build client and serve Angular                            |
+
+Non-Angular workspaces run Bun's native linter with the shared ESLint flat configs (`--type-aware`); the Angular app keeps `ng lint`.
 
 ### Package-Specific Commands
 

@@ -1,4 +1,6 @@
-import { Mock, vi } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const on: Mock = vi.fn();
 const off: Mock = vi.fn();
@@ -36,8 +38,8 @@ export const extensionMock: ExtensionMock = {
   audioInputSessionManager,
 };
 
-vi.mock("@roon-kit", async () => {
-  const roonKitModule = await vi.importActual("@roon-kit");
+void vi.mock("@roon-kit", async (importOriginal) => {
+  const roonKitModule = await importOriginal<Record<string, unknown>>();
   return {
     ...roonKitModule,
     Extension: vi.fn(

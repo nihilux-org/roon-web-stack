@@ -1,4 +1,6 @@
-import { Mock, vi } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const fetch: Mock = vi.fn();
 
@@ -10,6 +12,6 @@ export const imageFetcherMock: ImageFetcherMock = {
   fetch,
 };
 
-vi.mock("./image-fetcher", () => ({
+void vi.mock("./image-fetcher", () => ({
   imageFetcher: imageFetcherMock,
 }));

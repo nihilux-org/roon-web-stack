@@ -1,4 +1,6 @@
-import { Mock } from "vitest";
+import { vi } from "bun:test";
+
+type Mock = ReturnType<typeof vi.fn>;
 
 const debug: Mock = vi.fn();
 const info: Mock = vi.fn();
@@ -19,7 +21,7 @@ export const loggerMock: LoggerMock = {
   warn,
 };
 
-vi.mock("pino", () => {
+void vi.mock("pino", () => {
   const pino = () => loggerMock;
   const stdTimeFunctions = {
     // eslint-disable-next-line @typescript-eslint/no-empty-function

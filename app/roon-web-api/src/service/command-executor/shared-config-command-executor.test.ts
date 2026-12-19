@@ -1,5 +1,6 @@
 import { roonMock } from "../../infrastructure/roon-extension.mock";
 
+import { describe, expect, it } from "bun:test";
 import { CommandType, SharedConfigCommand, SharedConfigUpdate } from "@nihilux/roon-web-model";
 import { executor } from "./shared-config-command-executor";
 

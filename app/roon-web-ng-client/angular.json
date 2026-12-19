@@ -3,10 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "cli": {
-    "schematicCollections": [
-      "@angular-eslint/schematics",
-      "angular-eslint"
-    ],
+    "schematicCollections": ["@angular-eslint/schematics", "angular-eslint"],
     "packageManager": "bun",
     "analytics": false
   },
@@ -30,12 +27,8 @@
             "browser": "src/main.ts",
             "polyfills": [],
             "tsConfig": "tsconfig.app.json",
-            "assets": [
-              "src/assets"
-            ],
-            "styles": [
-              "src/styles.scss"
-            ],
+            "assets": ["src/assets"],
+            "styles": ["src/styles.scss"],
             "scripts": []
           },
           "configurations": {
@@ -91,10 +84,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "src/**/*.ts",
-              "src/**/*.html"
-            ]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
           }
         }
       }
@@ -129,9 +119,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "projects/nihilux/ngx-spatial-navigable/**/*.ts"
-            ],
+            "lintFilePatterns": ["projects/nihilux/ngx-spatial-navigable/**/*.ts"],
             "eslintConfig": "projects/nihilux/ngx-spatial-navigable/eslint.config.mjs"
           }
         }

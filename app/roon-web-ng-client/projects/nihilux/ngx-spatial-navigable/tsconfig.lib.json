@@ -9,12 +9,8 @@
     "inlineSources": true,
     "types": [],
     "paths": {
-      "@nihilux/ngx-spatial-navigable": [
-        "./src/public-api.ts"
-      ]
+      "@nihilux/ngx-spatial-navigable": ["./src/public-api.ts"]
     }
   },
-  "exclude": [
-    "**/*.spec.ts"
-  ]
+  "exclude": ["**/*.spec.ts"]
 }

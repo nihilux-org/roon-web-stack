@@ -6,74 +6,32 @@
   }
   <div class="buttons">
     @if ($zoneCommands().previousTrack !== "ABSENT") {
-      <button
-        mat-icon-button
-        aria-label="Previous track"
-        [disabled]="$zoneCommands().previousTrack ==='DISABLED'"
-        (click)="onCommandClick('previousTrack')"
-        id="previous-track"
-      >
+      <button mat-icon-button aria-label="Previous track" [disabled]="$zoneCommands().previousTrack === 'DISABLED'" (click)="onCommandClick('previousTrack')" id="previous-track">
         <mat-icon fontIcon="skip_previous" />
       </button>
     }
     @if ($zoneCommands().loading !== "ABSENT") {
-      <button
-        mat-mini-fab
-        color="primary" aria-label="Loading"
-        [disabled]="$zoneCommands().loading ==='DISABLED'"
-        (click)="onCommandClick('pause')"
-        ngxSnStarter
-        id="loading"
-      >
+      <button mat-mini-fab color="primary" aria-label="Loading" [disabled]="$zoneCommands().loading === 'DISABLED'" (click)="onCommandClick('pause')" ngxSnStarter id="loading">
         <mat-icon fontIcon="rotate_right" />
       </button>
     }
     @if ($zoneCommands().play !== "ABSENT") {
-      <button
-        mat-mini-fab
-        color="primary"
-        aria-label="Play"
-        [disabled]="$zoneCommands().play ==='DISABLED'"
-        (click)="onCommandClick('play')"
-        ngxSnStarter
-        id="play"
-      >
+      <button mat-mini-fab color="primary" aria-label="Play" [disabled]="$zoneCommands().play === 'DISABLED'" (click)="onCommandClick('play')" ngxSnStarter id="play">
         <mat-icon fontIcon="play_arrow" />
       </button>
     }
     @if ($zoneCommands().pause !== "ABSENT") {
-      <button
-        mat-mini-fab
-        color="primary"
-        aria-label="Pause"
-        [disabled]="$zoneCommands().pause ==='DISABLED'"
-        (click)="onCommandClick('pause')"
-        ngxSnStarter
-        id="pause"
-      >
+      <button mat-mini-fab color="primary" aria-label="Pause" [disabled]="$zoneCommands().pause === 'DISABLED'" (click)="onCommandClick('pause')" ngxSnStarter id="pause">
         <mat-icon fontIcon="pause" />
       </button>
     }
     @if ($zoneCommands().stop === "ACTIVE") {
-      <button
-        mat-mini-fab
-        color="primary"
-        aria-label="Stop"
-        (click)="onCommandClick('stop')"
-        ngxSnStarter
-        id="stop"
-      >
+      <button mat-mini-fab color="primary" aria-label="Stop" (click)="onCommandClick('stop')" ngxSnStarter id="stop">
         <mat-icon fontIcon="stop" />
       </button>
     }
     @if ($zoneCommands().nextTrack !== "ABSENT") {
-      <button
-        mat-icon-button
-        aria-label="Next track"
-        [disabled]="$zoneCommands().nextTrack ==='DISABLED'"
-        (click)="onCommandClick('nextTrack')"
-        id="next-track"
-      >
+      <button mat-icon-button aria-label="Next track" [disabled]="$zoneCommands().nextTrack === 'DISABLED'" (click)="onCommandClick('nextTrack')" id="next-track">
         <mat-icon fontIcon="skip_next" />
       </button>
     }

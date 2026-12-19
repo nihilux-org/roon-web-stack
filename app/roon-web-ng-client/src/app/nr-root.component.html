@@ -38,13 +38,13 @@
         <nr-zone-selector yPosition="below" xPosition="after" />
       </div>
     }
-    @case("LOST") {
+    @case ("LOST") {
       <div class="loading-spinner">
         <h1>lost roon server, waiting for the server to be available again</h1>
         <mat-progress-spinner diameter="350" strokeWidth="15" color="primary" mode="indeterminate" />
       </div>
     }
-    @case("STOPPED") {
+    @case ("STOPPED") {
       <div class="loading-spinner">
         <h1>disconnected from roon server, trying to reconnect</h1>
         <mat-progress-spinner diameter="350" strokeWidth="15" color="primary" mode="indeterminate" />
