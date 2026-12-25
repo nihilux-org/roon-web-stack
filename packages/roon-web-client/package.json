@@ -28,8 +28,8 @@
     "@eslint/js": "10.0.1",
     "@nihilux/roon-web-model": "workspace:*",
     "@types/bun": "1.5.0",
-    "@typescript-eslint/eslint-plugin": "8.76.0",
-    "@typescript-eslint/parser": "8.76.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "bun-types": "1.5.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
@@ -40,7 +40,7 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "happy-dom": "21.0.4",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest-fetch-mock": "0.4.5"
   }
 }

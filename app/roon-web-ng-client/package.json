@@ -39,7 +39,7 @@
     "@eslint/js": "10.0.1",
     "@nihilux/roon-web-model": "workspace:*",
     "@types/bun": "1.5.0",
-    "@typescript-eslint/parser": "8.76.0",
+    "@typescript-eslint/parser": "8.77.0",
     "@vitest/coverage-v8": "5.1.2",
     "angular-eslint": "22.8.0",
     "eslint": "10.17.0",
@@ -53,7 +53,7 @@
     "ng-mocks": "14.18.7",
     "ng-packagr": "22.3.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "5.1.2"
   }
