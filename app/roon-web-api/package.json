@@ -14,9 +14,9 @@
     "test:watch": "bun --config=./bunfig.test.toml test --timeout 30000 --watch"
   },
   "dependencies": {
-    "@hono/bun": "1.0.2",
+    "@hono/bun": "1.0.3",
     "@nihilux/roon-web-model": "workspace:*",
-    "hono": "5.0.3",
+    "hono": "5.0.6",
     "nanoid": "6.0.2",
     "node-roon-api": "github:roonlabs/node-roon-api",
     "node-roon-api-audioinput": "github:roonlabs/node-roon-api-audioinput",
@@ -33,8 +33,8 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/bun": "1.5.0",
-    "@typescript-eslint/eslint-plugin": "8.76.0",
-    "@typescript-eslint/parser": "8.76.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "bun-types": "1.5.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
@@ -44,6 +44,6 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-unused-imports": "4.4.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   }
 }
