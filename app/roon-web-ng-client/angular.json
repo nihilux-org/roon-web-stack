@@ -96,9 +96,10 @@
       "prefix": "ngx",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/nihilux/ngx-spatial-navigable/ng-package.json"
+            "tsConfig": "projects/nihilux/ngx-spatial-navigable/tsconfig.lib.prod.json",
+            "outputPath": "dist/nihilux/ngx-spatial-navigable"
           },
           "configurations": {
             "production": {
