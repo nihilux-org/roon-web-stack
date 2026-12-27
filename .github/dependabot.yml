@@ -29,19 +29,16 @@ updates:
         patterns:
           - "@angular*"
           - "angular-eslint"
-          - "ng-packagr"
       production-dependencies:
         dependency-type: "production"
         exclude-patterns:
           - "@angular*"
           - "angular-eslint"
-          - "ng-packagr"
       development-dependencies:
         dependency-type: "development"
         exclude-patterns:
           - "@angular*"
           - "angular-eslint"
-          - "ng-packagr"
     ignore:
       - dependency-name: "typescript"
         update-types:

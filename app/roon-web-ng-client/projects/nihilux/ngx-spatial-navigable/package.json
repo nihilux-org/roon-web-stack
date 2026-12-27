@@ -1,9 +1,12 @@
 {
   "name": "@nihilux/ngx-spatial-navigable",
   "version": "0.0.1",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "peerDependencies": {
-    "@angular/common": "^19.0.0",
-    "@angular/core": "^19.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
